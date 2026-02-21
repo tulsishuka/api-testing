@@ -4,11 +4,10 @@ dotenv.config();
 
 import app from "./app";
 import { connectDB } from "./config/database.config";
-import { seedAdmin } from "./config/seedAdmin";
 
 const startServer = async () => {
-  await connectDB();      
-  await seedAdmin();       
+  await connectDB();      // must connect first
+  await seedAdmin();      // then seed admin
 
   app.listen(process.env.PORT, () => {
     console.log(`Server running on port ${process.env.PORT}`);
@@ -16,3 +15,7 @@ const startServer = async () => {
 };
 
 startServer();
+
+function seedAdmin() {
+  throw new Error("Function not implemented.");
+}
